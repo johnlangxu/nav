@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>起始页 · 专属书签导航</title>
+  <meta name="description" content="极简苹果风格个人书签导航起始页，支持浅色/深色双主题、Spotlight 聚焦搜索、番茄钟、提醒事项与浏览器书签导入。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230071e3'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3Cpolygon points='39.5,24.5 34.8,34.8 24.5,39.5 29.2,29.2' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-theme="light" data-density="comfortable">
+  <!-- Subtle Wallpaper Layer (optional custom image) -->
+  <div class="wallpaper-layer" id="wallpaperLayer" aria-hidden="true"></div>
+
+  <!-- Sticky Apple-style Translucent Top Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="nav-left">
+        <div class="app-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <button type="button" class="greeting-trigger" id="greetingBtn" title="点击修改称呼">
+          <span id="greetingText">下午好，Lang</span>
+        </button>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <span class="date-label" id="dateInfo">加载日期中…</span>
+      </div>
+
+      <div class="nav-right">
+        <!-- Apple Spotlight Trigger -->
+        <button type="button" class="nav-btn spotlight-btn" id="spotlightBtn" title="打开聚焦搜索 (Ctrl + K)">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/>
+          </svg>
+          <span class="nav-btn-text">聚焦搜索</span>
+          <kbd class="nav-kbd">⌘K</kbd>
+        </button>
+
+        <!-- Instant Light / Dark Theme Segmented Switch -->
+        <div class="apple-segmented theme-switch" id="themeSwitch" role="group" aria-label="外观模式">
+          <button type="button" class="seg-item active" data-theme-choice="light" title="浅色外观" aria-label="浅色外观">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span class="seg-label">浅色</span>
+          </button>
+          <button type="button" class="seg-item" data-theme-choice="dark" title="深色外观" aria-label="深色外观">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span class="seg-label">深色</span>
+          </button>
+        </div>
+
+        <!-- Zen Mode -->
+        <button type="button" class="nav-btn" id="zenModeBtn" title="专注模式 (Z)" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/>
+          </svg>
+          <span class="nav-btn-text">专注</span>
+        </button>
+
+        <!-- Consolidated Settings Sheet -->
+        <button type="button" class="nav-btn icon-btn" id="settingsBtn" title="偏好设置、备份与快捷键 (,)" aria-label="偏好设置">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-container">
+    <!-- Hero: Time, Quiet Quote & Omnibox -->
+    <section class="hero">
+      <div class="hero-clock-wrap">
+        <button type="button" class="clock-btn" id="clockDisplay" title="点击切换秒数显示">
+          <span class="clock-hm" id="clockHM">00:00</span>
+          <span class="clock-sec" id="clockSec" hidden>00</span>
+        </button>
+        <div class="quote-line">
+          <span id="quoteText">少即是多，专注眼下最重要的一件事。</span>
+          <button type="button" class="quote-next-btn" id="quoteRefreshBtn" title="换一句" aria-label="换一句">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Area -->
+      <div class="search-wrap" id="searchContainer">
+        <div class="apple-segmented engine-segmented" id="engineTabs" role="tablist" aria-label="搜索引擎"></div>
+
+        <form class="search-field" id="searchForm" autocomplete="off">
+          <span class="search-leading-icon" id="searchLeadingIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/>
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="搜索网页、直达书签，或输入 =128*36 即时计算"
+            aria-label="搜索网页、书签或计算"
+            spellcheck="false"
+          />
+          <button type="button" class="field-clear-btn" id="searchClearBtn" aria-label="清空" hidden>
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+          <kbd class="search-hint-kbd" title="按 / 聚焦搜索框">/</kbd>
+          <button type="submit" class="search-go-btn" id="searchSubmitBtn" aria-label="搜索">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+        </form>
+
+        <div class="popover-panel search-dropdown" id="searchDropdown" hidden></div>
+      </div>
+
+      <!-- Zen Mode Bar -->
+      <div class="zen-pill" id="zenBar" hidden>
+        <span class="zen-indicator" id="zenDot"></span>
+        <span class="zen-timer" id="zenPomoDisplay">25:00</span>
+        <button type="button" class="apple-btn apple-btn-primary apple-btn-sm" id="zenPomoToggleBtn">开始专注</button>
+        <button type="button" class="apple-btn apple-btn-secondary apple-btn-sm" id="zenExitBtn">退出专注</button>
+      </div>
+    </section>
+
+    <!-- Main Bookmarks Section (Primary Focus — right below search for immediate utility!) -->
+    <main class="bookmarks-section" id="bookmarksSection">
+      <div class="section-bar">
+        <div class="tag-strip-wrap">
+          <div class="tag-strip" id="categoryTabs" role="tablist" aria-label="书签标签"></div>
+          <button type="button" class="tag-add-btn" id="manageCategoriesBtn" title="新建或管理标签" aria-label="新建或管理标签">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+
+        <div class="section-actions">
+          <div class="apple-segmented sort-segmented" id="sortSegmented" role="group" aria-label="排序方式">
+            <button type="button" class="seg-item active" data-sort="custom">自定义</button>
+            <button type="button" class="seg-item" data-sort="frequent">最常用</button>
+            <button type="button" class="seg-item" data-sort="name">名称</button>
+          </div>
+          <button type="button" class="apple-btn apple-btn-primary" id="addBookmarkBtn" title="添加书签 (N)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>添加书签</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bookmark-grid" id="bookmarkGrid" aria-live="polite"></div>
+
+      <div class="empty-card" id="emptyState" hidden>
+        <div class="empty-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <h3 id="emptyTitle">当前标签下还没有书签</h3>
+        <p id="emptyDesc">点击下方按钮收藏你常用的网站，或切换其他标签浏览。</p>
+        <div class="empty-actions">
+          <button type="button" class="apple-btn apple-btn-primary" id="emptyAddBtn">添加书签</button>
+          <button type="button" class="apple-btn apple-btn-secondary" id="emptyResetFilterBtn" hidden>查看全部</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Apple iOS-style Compact Bento Widgets -->
+    <section class="widgets-section" id="widgetsStrip" aria-label="实用小组件">
+      <!-- Widget 1: Reminders & Notes -->
+      <article class="apple-card widget-card">
+        <div class="widget-head">
+          <div class="apple-segmented mini-seg" role="tablist">
+            <button type="button" class="seg-item active" data-note-tab="todo" role="tab" aria-selected="true">提醒事项</button>
+            <button type="button" class="seg-item" data-note-tab="memo" role="tab" aria-selected="false">备忘录</button>
+          </div>
+          <span class="widget-caption" id="todoCounter">0 / 0</span>
+        </div>
+
+        <div class="widget-content" id="todoPane">
+          <form class="reminder-form" id="todoForm">
+            <input type="text" id="todoInput" class="apple-input compact-input" placeholder="新建提醒，按回车添加…" maxlength="80" />
+            <button type="submit" class="circle-add-btn" aria-label="添加提醒">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </form>
+          <ul class="reminder-list" id="todoList"></ul>
+        </div>
+
+        <div class="widget-content" id="memoPane" hidden>
+          <textarea id="scratchpadInput" class="apple-textarea" placeholder="随手记录灵感、会议要点或临时链接，输入即自动保存…"></textarea>
+          <div class="memo-bar">
+            <span id="memoStatus">已自动保存</span>
+            <button type="button" class="apple-link-btn" id="copyMemoBtn">复制全文</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Widget 2: Focus Timer (Apple Watch Ring inspired) -->
+      <article class="apple-card widget-card">
+        <div class="widget-head">
+          <div class="apple-segmented mini-seg" id="pomoModeTabs">
+            <button type="button" class="seg-item active" data-pomo-mode="focus">专注</button>
+            <button type="button" class="seg-item" data-pomo-mode="short">短休</button>
+            <button type="button" class="seg-item" data-pomo-mode="long">长休</button>
+          </div>
+          <span class="widget-caption" id="pomoSessionCount">今日 0 次</span>
+        </div>
+
+        <div class="timer-layout">
+          <div class="timer-ring-box">
+            <svg class="timer-ring" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="ring-bg" cx="50" cy="50" r="42" />
+              <circle class="ring-fg" id="pomoRingProgress" cx="50" cy="50" r="42" />
+            </svg>
+            <div class="timer-readout">
+              <div class="timer-digits" id="pomoTime">25:00</div>
+              <div class="timer-sub" id="pomoStateLabel">准备开始</div>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button type="button" class="apple-btn apple-btn-primary timer-main-btn" id="pomoToggleBtn">开始专注</button>
+            <div class="timer-sec-row">
+              <button type="button" class="apple-btn apple-btn-secondary timer-icon-btn" id="pomoResetBtn" title="重置计时器" aria-label="重置计时器">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+              <button type="button" class="apple-btn apple-btn-secondary timer-icon-btn active" id="pomoSoundBtn" title="提示音：开" aria-label="切换提示音">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Widget 3: Time Scale & Countdown -->
+      <article class="apple-card widget-card">
+        <div class="widget-head">
+          <span class="widget-heading">时光与倒数日</span>
+          <button type="button" class="apple-link-btn" id="editCountdownBtn">编辑</button>
+        </div>
+
+        <div class="progress-layout">
+          <button type="button" class="countdown-tile" id="countdownBanner" title="点击修改倒数日">
+            <div class="countdown-text">
+              <span class="countdown-title" id="countdownLabel">距离 2027 新年</span>
+              <span class="countdown-date" id="countdownTargetDate">2027-01-01</span>
+            </div>
+            <div class="countdown-metric">
+              <strong id="countdownDays">3</strong>
+              <span>天</span>
+            </div>
+          </button>
+
+          <div class="progress-rows">
+            <div class="prog-row">
+              <span class="prog-label">今日</span>
+              <div class="prog-track"><div class="prog-bar" id="barDay"></div></div>
+              <span class="prog-val" id="pctDay">0%</span>
+            </div>
+            <div class="prog-row">
+              <span class="prog-label">本周</span>
+              <div class="prog-track"><div class="prog-bar" id="barWeek"></div></div>
+              <span class="prog-val" id="pctWeek">0%</span>
+            </div>
+            <div class="prog-row">
+              <span class="prog-label">今年</span>
+              <div class="prog-track"><div class="prog-bar" id="barYear"></div></div>
+              <span class="prog-val" id="pctYear">0%</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Quiet Minimalist Footer -->
+    <footer class="page-footer">
+      <div class="footer-shortcuts">
+        <span><kbd>/</kbd> 搜索</span>
+        <span><kbd>Ctrl+K</kbd> 聚焦面板</span>
+        <span><kbd>N</kbd> 添加书签</span>
+        <span><kbd>Z</kbd> 专注</span>
+        <span>拖拽卡片排序 · 右键更多操作</span>
+      </div>
+      <div class="footer-note">所有数据仅保存在本地浏览器</div>
+    </footer>
+  </div>
+
+  <!-- macOS-Style Right-Click Context Menu -->
+  <div class="popover-panel context-menu" id="contextMenu" role="menu" hidden>
+    <button type="button" class="menu-item" data-ctx="open" role="menuitem">在新标签页打开</button>
+    <button type="button" class="menu-item" data-ctx="copy" role="menuitem">复制链接</button>
+    <button type="button" class="menu-item" data-ctx="pin" role="menuitem" id="ctxPinItem">设为常用</button>
+    <button type="button" class="menu-item" data-ctx="edit" role="menuitem">编辑书签…</button>
+    <div class="menu-sep"></div>
+    <button type="button" class="menu-item is-danger" data-ctx="delete" role="menuitem">删除书签</button>
+  </div>
+
+  <!-- Modal 1: Add / Edit Bookmark Sheet -->
+  <div class="sheet-backdrop" id="bookmarkModal" hidden aria-modal="true" role="dialog" aria-labelledby="bookmarkModalTitle">
+    <div class="apple-sheet">
+      <div class="sheet-header">
+        <h2 id="bookmarkModalTitle">添加书签</h2>
+        <button type="button" class="sheet-close" data-close-modal aria-label="关闭">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="bookmarkForm" class="sheet-body">
+        <input type="hidden" id="bmId" />
+
+        <div class="preview-well">
+          <div class="preview-tile">
+            <div class="bm-icon-badge" id="bmPreviewIcon"></div>
+            <div class="bm-text">
+              <div class="bm-name" id="bmPreviewTitle">示例网站</div>
+              <div class="bm-sub" id="bmPreviewDesc">简短说明会显示在这里</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="bmUrl">网址</label>
+          <input type="text" id="bmUrl" class="apple-input" required placeholder="例如 github.com 或 https://example.com" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="bmTitle">名称</label>
+            <input type="text" id="bmTitle" class="apple-input" required placeholder="例如 GitHub" maxlength="32" />
+          </div>
+          <div class="form-field">
+            <label for="bmEmoji">自定义字符 / Emoji</label>
+            <input type="text" id="bmEmoji" class="apple-input" placeholder="留空自动识别图标" maxlength="4" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="bmDesc">备注说明（可选）</label>
+          <input type="text" id="bmDesc" class="apple-input" placeholder="一句话说明这个网站的用途" maxlength="46" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label>所属标签</label>
+            <input type="hidden" id="bmCategory" />
+            <div class="modal-tag-picker" id="bmTagPicker" role="radiogroup" aria-label="所属标签"></div>
+          </div>
+          <div class="form-field">
+            <label>图标底色</label>
+            <div class="swatch-row" id="bmColorSwatches"></div>
+          </div>
+        </div>
+
+        <label class="ios-switch-row">
+          <span>加入「常用」精选</span>
+          <input type="checkbox" id="bmPinned" class="ios-switch" />
+        </label>
+
+        <div class="sheet-footer">
+          <button type="button" class="apple-btn apple-btn-secondary" data-close-modal>取消</button>
+          <button type="submit" class="apple-btn apple-btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Manage Tags Sheet -->
+  <div class="sheet-backdrop" id="categoryModal" hidden aria-modal="true" role="dialog" aria-labelledby="categoryModalTitle">
+    <div class="apple-sheet sheet-sm">
+      <div class="sheet-header">
+        <h2 id="categoryModalTitle">管理标签</h2>
+        <button type="button" class="sheet-close" data-close-modal aria-label="关闭">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <form id="addCategoryForm" class="inline-row">
+          <input type="text" id="newCatName" class="apple-input" placeholder="输入新标签名称，如：设计、购物" maxlength="12" required />
+          <button type="submit" class="apple-btn apple-btn-primary">新增</button>
+        </form>
+        <ul class="tag-manage-list" id="catManageList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Consolidated macOS Settings Sheet (General / Backup / Shortcuts) -->
+  <div class="sheet-backdrop" id="settingsModal" hidden aria-modal="true" role="dialog" aria-labelledby="settingsModalTitle">
+    <div class="apple-sheet">
+      <div class="sheet-header">
+        <h2 id="settingsModalTitle">偏好设置</h2>
+        <button type="button" class="sheet-close" data-close-modal aria-label="关闭">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="sheet-tabs-bar">
+        <div class="apple-segmented sheet-tabs" id="settingsTabBar" role="tablist">
+          <button type="button" class="seg-item active" data-settings-tab="general" role="tab" aria-selected="true">通用与外观</button>
+          <button type="button" class="seg-item" data-settings-tab="data" role="tab" aria-selected="false">导入与备份</button>
+          <button type="button" class="seg-item" data-settings-tab="shortcuts" role="tab" aria-selected="false">快捷键</button>
+        </div>
+      </div>
+
+      <div class="sheet-body">
+        <!-- Tab 1: General & Appearance -->
+        <div class="settings-pane" id="paneGeneral">
+          <div class="settings-group">
+            <div class="settings-row">
+              <div class="settings-row-text">
+                <strong>外观主题</strong>
+                <span>选择浅色或深色界面</span>
+              </div>
+              <div class="apple-segmented" id="settingsThemeSeg">
+                <button type="button" class="seg-item" data-theme-choice="light">浅色</button>
+                <button type="button" class="seg-item" data-theme-choice="dark">深色</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-text">
+                <strong>卡片布局密度</strong>
+                <span>调整每行显示的书签数量</span>
+              </div>
+              <div class="apple-segmented" id="densitySegmented">
+                <button type="button" class="seg-item" data-density-opt="comfortable">舒适</button>
+                <button type="button" class="seg-item" data-density-opt="compact">紧凑</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="nicknameInput">你的称呼</label>
+            <input type="text" id="nicknameInput" class="apple-input" placeholder="例如 Lang（留空则仅显示时段问候）" maxlength="20" />
+          </div>
+
+          <div class="form-field">
+            <label for="customBgInput">自定义壁纸图片链接（可选）</label>
+            <div class="inline-row">
+              <input type="url" id="customBgInput" class="apple-input" placeholder="粘贴高清图片网址，留空使用纯色极简背景" />
+              <button type="button" class="apple-btn apple-btn-secondary" id="clearBgBtn">清除</button>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <label class="ios-switch-row">
+              <span>显示下方小组件（提醒、番茄钟、倒数日）</span>
+              <input type="checkbox" id="toggleWidgets" class="ios-switch" />
+            </label>
+            <label class="ios-switch-row">
+              <span>时钟显示秒数</span>
+              <input type="checkbox" id="toggleSeconds" class="ios-switch" />
+            </label>
+            <label class="ios-switch-row">
+              <span>在新标签页打开书签</span>
+              <input type="checkbox" id="toggleNewTab" class="ios-switch" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Tab 2: Import & Backup -->
+        <div class="settings-pane" id="paneData" hidden>
+          <div class="settings-group">
+            <div class="settings-row">
+              <div class="settings-row-text">
+                <strong>导入 Chrome / Edge 书签</strong>
+                <span>选择浏览器导出的 HTML 文件，自动去重导入</span>
+              </div>
+              <label class="apple-btn apple-btn-primary file-trigger">
+                选择 HTML
+                <input type="file" id="importHtmlInput" accept=".html,.htm" hidden />
+              </label>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-text">
+                <strong>导出完整备份 (JSON)</strong>
+                <span>保存所有书签、提醒、备忘与外观设置</span>
+              </div>
+              <button type="button" class="apple-btn apple-btn-secondary" id="exportJsonBtn">导出</button>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-text">
+                <strong>从 JSON 备份恢复</strong>
+                <span>换设备或更换访问地址后一键还原</span>
+              </div>
+              <label class="apple-btn apple-btn-secondary file-trigger">
+                恢复
+                <input type="file" id="importJsonInput" accept=".json" hidden />
+              </label>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-text">
+                <strong>恢复初始默认数据</strong>
+                <span>重置为系统精选书签与默认设置</span>
+              </div>
+              <button type="button" class="apple-btn apple-btn-danger" id="resetDataBtn">重置</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Shortcuts -->
+        <div class="settings-pane" id="paneShortcuts" hidden>
+          <div class="settings-group">
+            <div class="shortcut-row"><span>聚焦搜索框</span><kbd>/</kbd></div>
+            <div class="shortcut-row"><span>搜索框内切换搜索引擎</span><kbd>Tab</kbd></div>
+            <div class="shortcut-row"><span>打开 Spotlight 聚焦面板</span><kbd>Ctrl + K</kbd></div>
+            <div class="shortcut-row"><span>快速添加书签</span><kbd>N</kbd></div>
+            <div class="shortcut-row"><span>切换浅色 / 深色主题</span><kbd>D</kbd></div>
+            <div class="shortcut-row"><span>切换专注模式</span><kbd>Z</kbd></div>
+            <div class="shortcut-row"><span>快速切换标签页</span><kbd>1 - 6</kbd></div>
+            <div class="shortcut-row"><span>打开偏好设置</span><kbd>,</kbd></div>
+            <div class="shortcut-row"><span>搜索框内实时计算</span><kbd>=128*36</kbd></div>
+          </div>
+          <p class="sheet-footnote">提示：直接拖拽书签卡片即可自由排序；在任意书签上右键可设为常用、复制链接、编辑或删除。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Countdown Sheet -->
+  <div class="sheet-backdrop" id="countdownModal" hidden aria-modal="true" role="dialog" aria-labelledby="countdownModalTitle">
+    <div class="apple-sheet sheet-sm">
+      <div class="sheet-header">
+        <h2 id="countdownModalTitle">编辑倒数日</h2>
+        <button type="button" class="sheet-close" data-close-modal aria-label="关闭">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="countdownForm" class="sheet-body">
+        <div class="form-field">
+          <label for="cdTitleInput">事件名称</label>
+          <input type="text" id="cdTitleInput" class="apple-input" required placeholder="例如：2027 新年、春节假期" maxlength="20" />
+        </div>
+        <div class="form-field">
+          <label for="cdDateInput">目标日期</label>
+          <input type="date" id="cdDateInput" class="apple-input" required />
+        </div>
+        <div class="sheet-footer">
+          <button type="button" class="apple-btn apple-btn-secondary" data-close-modal>取消</button>
+          <button type="submit" class="apple-btn apple-btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 5: Apple Spotlight Search (Ctrl+K) -->
+  <div class="sheet-backdrop spotlight-backdrop" id="cmdPaletteModal" hidden aria-modal="true" role="dialog" aria-label="Spotlight 聚焦搜索">
+    <div class="spotlight-dialog">
+      <div class="spotlight-input-bar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/>
+        </svg>
+        <input type="text" id="cmdInput" placeholder="聚焦搜索：查找书签、算术计算或快捷操作…" autocomplete="off" spellcheck="false" />
+        <kbd class="nav-kbd">ESC</kbd>
+      </div>
+      <div class="spotlight-results" id="cmdList" role="listbox"></div>
+      <div class="spotlight-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>Enter</kbd> 打开</span>
+        <span><kbd>Esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-stack" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
